@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Database chính
+  postgres:
+    image: postgres:16-alpine
+    container_name: movie_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: movie_booking
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis để lưu cache/session
+  redis:
+    image: redis:alpine
+    container_name: movie_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
