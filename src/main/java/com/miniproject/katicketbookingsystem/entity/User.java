@@ -24,14 +24,20 @@ public class User {
     @Column(name = "full_name", nullable = false)
     String fullName;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     String email;
+
+    @Column(name="phone_number", unique=true)
+    String phoneNumber;
 
     @Enumerated(EnumType.STRING)
     UserRole role = UserRole.CUSTOMER;
 
     @Enumerated(EnumType.STRING)
     UserStatus status = UserStatus.UNVERIFIED;
+
+    @Column(name = "provider_id")
+    String providerId;
 
     @OneToMany(mappedBy = "user")
     @JsonIgnore
